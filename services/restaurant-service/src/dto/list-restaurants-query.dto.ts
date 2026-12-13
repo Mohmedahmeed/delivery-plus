@@ -1,3 +1,4 @@
+import { VENDOR_TYPES, VendorType } from '../common/vendor-type';
 import { RestaurantStatus } from '@food-delivery/shared';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
@@ -72,4 +73,9 @@ export class ListRestaurantsQueryDto {
   @IsOptional()
   @IsIn(['ASC', 'DESC'])
   sortOrder: 'ASC' | 'DESC' = 'DESC';
+
+  @ApiPropertyOptional({ enum: VENDOR_TYPES })
+  @IsOptional()
+  @IsIn(VENDOR_TYPES)
+  vendorType?: VendorType;
 }

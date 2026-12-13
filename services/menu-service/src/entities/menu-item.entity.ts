@@ -47,4 +47,8 @@ export class MenuItem {
 
   @UpdateDateColumn()
   updatedAt!: Date;
+
+  /** null: sold by piece. Otherwise `price` is for this many grams. */
+  @Column({ type: 'int', nullable: true })
+  unitGrams?: number | null;
 }

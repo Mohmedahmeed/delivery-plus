@@ -1,6 +1,7 @@
+import { VENDOR_TYPES, VendorType } from '../common/vendor-type';
 import { RestaurantApplicationFieldsDto } from './restaurant-application.dto';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsLatitude, IsLongitude, IsOptional, IsString, MinLength, ValidateIf } from 'class-validator';
+import { IsIn, IsLatitude, IsLongitude, IsOptional, IsString, MinLength, ValidateIf } from 'class-validator';
 
 export class CreateRestaurantDto extends RestaurantApplicationFieldsDto {
   @ApiProperty({
@@ -42,4 +43,9 @@ export class CreateRestaurantDto extends RestaurantApplicationFieldsDto {
   @ValidateIf((dto: CreateRestaurantDto) => dto.latitude !== undefined || dto.longitude !== undefined)
   @IsLongitude({ message: 'longitude must be a longitude and is required together with latitude' })
   longitude?: number;
+
+  @ApiPropertyOptional({ enum: VENDOR_TYPES })
+  @IsOptional()
+  @IsIn(VENDOR_TYPES)
+  vendorType?: VendorType;
 }

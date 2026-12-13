@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNumber, IsOptional, IsPositive, IsString, IsUUID, Max, MaxLength, MinLength } from 'class-validator';
+import { Min, IsInt, IsNumber, IsOptional, IsPositive, IsString, IsUUID, Max, MaxLength, MinLength } from 'class-validator';
 import { Transform } from 'class-transformer';
 
 export class UpdateMenuItemDto {
@@ -43,4 +43,11 @@ export class UpdateMenuItemDto {
   @Max(100000)
   price?: number;
 
+
+  @ApiPropertyOptional({ description: 'Sold by weight: grams covered by `price`. null = by piece.', example: 250 })
+  @IsOptional()
+  @IsInt()
+  @Min(50)
+  @Max(5000)
+  unitGrams?: number | null;
 }

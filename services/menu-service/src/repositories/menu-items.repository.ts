@@ -36,7 +36,7 @@ export class MenuItemsRepository {
   }
 
   create(
-    data: Pick<MenuItem, 'restaurantId' | 'categoryId' | 'name' | 'description'> & {
+    data: Pick<MenuItem, 'restaurantId' | 'categoryId' | 'name' | 'description' | 'unitGrams'> & {
       price: number;
     },
   ): Promise<MenuItem> {
