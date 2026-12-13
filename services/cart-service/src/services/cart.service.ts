@@ -15,6 +15,9 @@ import { UpdateCartItemDto } from '../dto/update-cart-item.dto';
 import { Cart, CartItem, CartWithTotal, emptyCart, withTotal } from '../entities/cart.model';
 
 /** Prices compared in whole piasters, so 12.5 and 12.50 are the same price. */
+/** The weight is part of the name, so carts, orders and every app show it. */
+const saleName = (i: { name: string; unitGrams?: number | null }) => (i.unitGrams ? `${i.name} (${i.unitGrams} g)` : i.name);
+
 const toPiasters = (price: number) => Math.round(price * 100);
 
 /** F6 (#205): how often a write that lost a race to another write on the same cart is retried. */
@@ -69,7 +72,8 @@ export class CartService {
       } else {
         cart.items.push({
           menuItemId: item.id,
-          name: item.name,
+          name: saleName(item),
+          unitGrams: item.unitGrams ?? undefined,
           price: item.price,
           quantity: dto.quantity,
           imageUrl: item.imageUrl ?? null,
@@ -147,8 +151,8 @@ export class CartService {
         changes.push({ menuItemId: item.menuItemId, name: current.name, change: 'UNAVAILABLE' });
         continue;
       }
-      const next: CartItem = { ...item, name: current.name, price: current.price, imageUrl: current.imageUrl ?? null };
-      if (toPiasters(current.price) !== toPiasters(item.price)) {
+      const next: CartItem = { ...item, name: saleName(current), unitGrams: current.unitGrams ?? undefined, price: current.price, imageUrl: current.imageUrl ?? null };
+      if (toPiasters(current.price) !== toPiasters(item.price) || (current.unitGrams ?? null) !== (item.unitGrams ?? null)) {
         changes.push({ menuItemId: item.menuItemId, name: current.name, change: 'PRICE_CHANGED', previousPrice: item.price, currentPrice: current.price });
       }
       if (item.quantity > MAX_CART_ITEM_QUANTITY) {

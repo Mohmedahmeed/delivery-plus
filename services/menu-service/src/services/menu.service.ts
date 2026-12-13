@@ -112,6 +112,7 @@ export class MenuService {
       name: dto.name,
       description: dto.description,
       price: dto.price,
+      unitGrams: dto.unitGrams ?? null,
     });
     await this.cache.del(`menu:${dto.restaurantId}`);
     return item;

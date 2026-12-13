@@ -360,6 +360,7 @@ export class RestaurantsService {
 
   private toPublicRestaurant(restaurant: Restaurant, distanceKm?: number): PublicRestaurantDto {
     return {
+      vendorType: restaurant.vendorType,
       id: restaurant.id,
       name: restaurant.name,
       description: restaurant.description,

@@ -3,6 +3,7 @@ import { BadRequestError, NotFoundError, assertValidUuidV4 } from '@food-deliver
 import { APP_CONFIG, AppConfig } from '../config/app-config';
 
 export interface MenuItemDetails {
+  unitGrams?: number | null;
   id: string;
   restaurantId: string;
   name: string;
@@ -37,6 +38,7 @@ export class MenuServiceClient {
       available: boolean;
       imageUrl?: string | null;
       archivedAt?: string | null;
+      unitGrams?: number | null;
     };
     return {
       id: body.id,
@@ -46,6 +48,7 @@ export class MenuServiceClient {
       available: body.available,
       imageUrl: body.imageUrl ?? null,
       archived: Boolean(body.archivedAt),
+      unitGrams: body.unitGrams ?? undefined,
     };
   }
 }

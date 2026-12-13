@@ -25,6 +25,7 @@ describe('RestaurantsService', () => {
     ownerId: 'owner-1',
     name: 'Pizza Place',
     description: undefined,
+    vendorType: 'restaurant',
     address: '123 Main St',
     latitude: null,
     longitude: null,

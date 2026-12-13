@@ -90,4 +90,7 @@ export class Restaurant {
 
   @UpdateDateColumn()
   updatedAt!: Date;
+
+  @Column({ type: 'varchar', length: 20, default: 'restaurant' })
+  vendorType!: string;
 }

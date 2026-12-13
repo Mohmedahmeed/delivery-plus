@@ -163,6 +163,9 @@ export class RestaurantsRepository {
     // #208: customers only ever see APPROVED restaurants; #215 (owner decision): never a SUSPENDED one.
     const qb = this.repo.createQueryBuilder('r').where(`r.approvalStatus = 'APPROVED'`).andWhere(`r.status <> 'SUSPENDED'`);
 
+    if (query.vendorType) {
+      qb.andWhere('r.vendorType = :vendorType', { vendorType: query.vendorType });
+    }
     if (query.status) {
       qb.andWhere('r.status = :status', { status: query.status });
     }

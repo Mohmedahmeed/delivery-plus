@@ -2,6 +2,9 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RestaurantStatus } from '@food-delivery/shared';
 
 export class PublicRestaurantDto {
+  @ApiPropertyOptional({ example: 'boucherie' })
+  vendorType?: string;
+
   @ApiProperty({ format: 'uuid' })
   id!: string;
 

@@ -5,6 +5,7 @@ export interface CartItem {
   quantity: number;
   /** The menu item's photo when added or last validated (#286); null without one. Older carts may lack it. */
   imageUrl?: string | null;
+  unitGrams?: number | null;
 }
 
 export interface Cart {
